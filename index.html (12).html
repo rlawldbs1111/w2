@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>식품위생학 기말고사 핵심 이론 암기 노트 (자가테스트 기반 PPT 완벽 매칭)</title>
+<style>
+  :root {
+    --primary: #2b7a0b;
+    --primary-light: #e8f8da;
+    --blue: #1877f2;
+    --blue-light: #e7f3ff;
+    --yellow-bg: #fff59d;
+    --underline-color: #ff5252;
+    --bg: #f4f6f8;
+    --card: #ffffff;
+    --text: #22252a;
+    --muted: #606770;
+    --border: #dfe3e8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.65; }
+
+  /* Sticky Top Bar */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+  }
+  .header-inner {
+    max-width: 1020px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { font-size: 1.15rem; font-weight: 900; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .search-input {
+    padding: 7px 12px; border: 1.5px solid var(--border); border-radius: 10px;
+    font-size: 0.88rem; width: 210px; outline: none;
+  }
+  .search-input:focus { border-color: var(--blue); }
+  .btn-ctrl {
+    padding: 7px 12px; border-radius: 10px; border: 1.5px solid var(--border);
+    background: #fff; font-size: 0.84rem; font-weight: 700; cursor: pointer; color: var(--text);
+  }
+  .btn-ctrl.active { background: var(--primary-light); border-color: var(--primary); color: var(--primary); }
+
+  /* Nav Pills */
+  .nav-bar {
+    max-width: 1020px; margin: 14px auto 0; padding: 0 20px;
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .nav-pill {
+    padding: 8px 14px; border-radius: 99px; border: 1.5px solid var(--border);
+    background: #fff; font-size: 0.85rem; font-weight: 800; color: var(--muted);
+    cursor: pointer; text-decoration: none; transition: 0.15s;
+  }
+  .nav-pill:hover, .nav-pill.active {
+    background: var(--blue-light); border-color: var(--blue); color: var(--blue);
+  }
+
+  /* Main Content */
+  main { max-width: 1020px; margin: 18px auto 80px; padding: 0 20px; }
+
+  .banner {
+    background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%);
+    border: 1.5px solid #cde7d8; border-radius: 16px;
+    padding: 16px 20px; margin-bottom: 20px; font-size: 0.9rem;
+  }
+  .banner strong { color: #166534; }
+
+  .part-section { margin-bottom: 32px; }
+  .part-header {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    background: #1e293b; color: #fff; padding: 14px 20px; border-radius: 14px;
+    margin-bottom: 14px;
+  }
+  .part-header h2 { font-size: 1.12rem; font-weight: 900; }
+  .part-badge {
+    background: rgba(255,255,255,0.16); padding: 4px 10px; border-radius: 8px;
+    font-size: 0.78rem; font-weight: 700;
+  }
+
+  .topic-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 16px;
+    padding: 20px 22px; margin-bottom: 14px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+  .topic-top {
+    display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--border);
+  }
+  .topic-title { font-size: 1.06rem; font-weight: 900; color: #0f172a; }
+  .ref-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag-test {
+    background: #fef3c7; color: #92400e; font-size: 0.76rem; font-weight: 800;
+    padding: 3px 9px; border-radius: 7px;
+  }
+  .tag-ppt {
+    background: #e0f2fe; color: #075985; font-size: 0.76rem; font-weight: 800;
+    padding: 3px 9px; border-radius: 7px;
+  }
+
+  ul.theory-list { padding-left: 18px; }
+  ul.theory-list > li { margin-bottom: 8px; font-size: 0.95rem; }
+  ul.sub-list { padding-left: 18px; margin-top: 4px; color: #374151; font-size: 0.91rem; }
+  ul.sub-list li { margin-bottom: 4px; }
+
+  /* Highlight & Cloze (Blanking mode) */
+  mark.hl {
+    background: var(--yellow-bg); padding: 1px 4px; border-radius: 4px; font-weight: 800; color: #111;
+  }
+  u.ul {
+    text-decoration: none; border-bottom: 2px solid var(--underline-color); font-weight: 700;
+  }
+  body.blind-mode mark.hl, body.blind-mode u.ul {
+    background: #cbd5e1; color: transparent; border-bottom: 2px dashed #64748b;
+    border-radius: 4px; cursor: pointer; user-select: none; transition: 0.15s;
+  }
+  body.blind-mode mark.hl.revealed, body.blind-mode u.ul.revealed {
+    background: var(--yellow-bg); color: #111; border-bottom: 2px solid var(--underline-color);
+  }
+
+  /* Table */
+  .table-wrap { overflow-x: auto; margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.89rem; }
+  th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 800; color: #1e293b; }
+  tr:nth-child(even) td { background: #fafbfc; }
+
+  /* Prof Alert Box */
+  .prof-note {
+    margin-top: 12px; background: #fffbeb; border-left: 4px solid #f59e0b;
+    padding: 10px 14px; border-radius: 8px; font-size: 0.88rem; color: #78350f;
+  }
+
+  @media print {
+    header, .nav-bar { display: none; }
+    body { background: #fff; }
+    .topic-card { break-inside: avoid; border: 1px solid #ccc; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">📘 식품위생학 기말고사 핵심 이론 암기 노트</div>
+    <div class="controls">
+      <input type="text" id="searchInput" class="search-input" placeholder="키워드 검색 (예: 투베르쿨린, CCP)" oninput="filterCards()">
+      <button class="btn-ctrl" id="blindBtn" onclick="toggleBlindMode()">🙈 빈칸 암기 모드 OFF</button>
+      <button class="btn-ctrl" onclick="window.print()">🖨️ 인쇄 / PDF 저장</button>
+    </div>
+  </div>
+</header>
+
+<div class="nav-bar">
+  <a href="#part1" class="nav-pill active">1. 감염병·경구·인수공통 (1~15번)</a>
+  <a href="#part2" class="nav-pill">2. 곤충·기생충·쥐 (16~35, 61~62번)</a>
+  <a href="#part3" class="nav-pill">3. 첨가물·방사선·GMO (36~48, 56~60번)</a>
+  <a href="#part4" class="nav-pill">4. 시설위생·HACCP (49~55, 63~70번)</a>
+  <a href="#part5" class="nav-pill">⚠️ 교수님 정답 주의 & 오타 정리</a>
+</div>
+
+<main>
+  <div class="banner">
+    <strong>💡 활용 팁:</strong> 상단의 <strong>[🙈 빈칸 암기 모드]</strong>를 켜면 <mark class="hl">형광펜 핵심</mark>과 <u class="ul">밑줄 키워드</u>가 모두 회색 빈칸으로 가려집니다. 가려진 칸을 클릭하면 정답이 하나씩 열려 문제 없이도 셀프 테스트가 가능합니다!
+  </div>
+
+  <!-- PART 1 -->
+  <section class="part-section" id="part1">
+    <div class="part-header">
+      <h2>1. 감염병 · 경구감염병 · 인수공통감염병</h2>
+      <span class="part-badge">자가테스트 1~15번 ↔ 6장 강의안</span>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-top">
+        <div class="topic-title">① 감염병 발생 3대 조건 · 6개 과정 · 법정감염병 등급</div>
+        <div class="ref-tags">
+          <span class="tag-test">자가테스트 1, 10번</span>
+          <span class="tag-ppt">6장 p.3~6</span>
+        </div>
+      </div>
+      <ul class="theory-list">
+        <li><strong>감염병 발생 3대 요소(조건):</strong> <mark class="hl">감염원(병원체 및 병원소)</mark>, <mark class="hl">감염경로</mark>, <mark class="hl">감수성(숙주 또는 인간)</mark></li>
+        <li><strong>감염병 발생 과정 6요소 순서:</strong> <u class="ul">병원체 → 병원소(환자·보균자·동물·무생물) → 병원소로부터 탈출 → 전파(직접·간접) → 새로운 숙주로 침입 → 감수성 숙주의 감염</u></li>
+        <li><strong>법정감염병:</strong> 국민건강을 해칠 우려가 커 발생 또는 유행 시 국가가 신고·관리하고 예방·방역 조치를 취하도록 법률로 정한 감염병
+          <ul class="sub-list">
+            <li><strong>제1급 (17종 · 즉시 신고 · 전수감시):</strong> 음압격리 필요 — 탄저, 페스트, 보툴리눔독소증, 야토병, 에볼라바이러스병 등</li>
+            <li><strong>제2급 (21종 · 24시간 이내 · 전수감시):</strong> 격리 필요 — 결핵, 수두, 홍역, 콜레라, 장티푸스, 파라티푸스, 세균성이질, 장출혈성대장균, <mark class="hl">A형간염</mark> 등</li>
+            <li><strong>제3급 (27종 · 24시간 이내 · 전수감시):</strong> 계속 감시 필요 — 파상풍, B·C형간염, 일본뇌염, 말라리아, 브루셀라증, 렙토스피라증, <mark class="hl">CJD 및 vCJD</mark> 등</li>
+            <li><strong>제4급 (22종 · 7일 이내 · 표본감시):</strong> 표본감시 활동 — 인플루엔자, 회충·편충·요충·간흡충·폐흡충증, 장관감염증 등</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-top">
+        <div class="topic-title">② 경구감염병(소화기계감염병) vs 세균성 식중독 & 주요 질환</div>
+        <div class="ref-tags">
+          <span class="tag-test">자가테스트 2, 3, 5, 6번</span>
+          <span class="tag-ppt">6장 p.8, 11~18</span>
+        </div>
+      </div>
+      <ul class="theory-list">
+        <li><strong>경구감염병 정의:</strong> 세균·바이러스·기생충 등이 음식이나 물, 손, 식기 등을 통해 입으로 들어가 일으키는 감염병 (<mark class="hl">소화기계감염병</mark>)</li>
+        <li><strong>경구감염병 vs 세균성 식중독 핵심 비교 (표 6-5):</strong>
+          <ul class="sub-list">
+            <li><strong>식품의 역할:</strong> 경구감염병은 <mark class="hl">운반매체</mark> / 세균성 식중독은 <u class="ul">증식매체</u></li>
+            <li><strong>감염균량:</strong> 경구감염병은 <mark class="hl">극소 미량(약 10³ 이하)</mark> / 식중독은 <u class="ul">다량의 균(약 10⁶ 이상)</u></li>
+            <li><strong>2차 감염 & 독력:</strong> 경구감염병은 병원균 독력이 강하고 <mark class="hl">사람 간 2차 감염이 빈번</mark> / 식중독은 독력이 약하고 2차 감염 거의 없음</li>
+            <li><strong>잠복기 & 면역성:</strong> 경구감염병은 잠복기가 길고 <u class="ul">병후 면역성이 있는 경우가 많음</u> / 식중독은 잠복기가 짧고 면역성 없음</li>
+          </ul>
+        </li>
+        <li><strong>적은 균량·2차 감염 대표 경구감염병 3종:</strong> <mark class="hl">장티푸스</mark>(<em>Salmonella typhi</em>, 40℃ 고열·장미진), <mark class="hl">콜레라</mark>(<em>Vibrio cholerae</em>, <mark class="hl">쌀뜨물 같은 심한 설사</mark>와 구토·탈수), <mark class="hl">세균성 이질</mark>(<em>Shigella</em>, 10세 이하 어린이 다발·잦은 설사)</li>
+        <li><strong>바이러스성 간염 구분:</strong> 경구감염 간염은 <mark class="hl">A형 간염</mark>과 <u class="ul">E형 간염</u> (B·C·D형은 혈액감염). A형 간염은 오염된 물이나 날것·덜 익힌 어패류 섭취로 발생하며 60℃ 30분 가열·1ppm 염소에도 생존</li>
+      </ul>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-top">
+        <div class="topic-title">③ 인수공통감염병 핵심 질환 정리</div>
+        <div class="ref-tags">
+          <span class="tag-test">자가테스트 4, 7~9, 11~15번</span>
+          <span class="tag-ppt">6장 p.21~32</span>
+        </div>
+      </div>
+      <ul class="theory-list">
+        <li><strong>인수공통감염병 정의:</strong> 사람과 동물(척추동물) 사이에서 자연적으로 전파될 수 있는 감염병</li>
+        <li><strong>탄저 (<em>Bacillus anthracis</em>):</strong> 소·돼지·말·양 등 가축과 사람의 급성패혈증. <mark class="hl">사후 혈액 응고 불량</mark>과 <mark class="hl">비장 부종</mark>이 특징 (피부탄저·폐탄저·장탄저)</li>
+        <li><strong>브루셀라증 (파상열):</strong> 살균하지 않은 우유·유제품 섭취나 감염 가축 접촉으로 전파. 가축에게는 유산을 유발하고 사람에게는 주기적으로 고저를 반복하는 고열인 <mark class="hl">파상열(물결열)</mark> 유발. 산양형(<em>B. melitensis</em>), 우형(<em>B. abortus</em>), 돈형(<em>B. suis</em>)</li>
+        <li><strong>광우병(BSE) & 인간광우병(vCJD):</strong> <mark class="hl">변형 프리온 단백질</mark>이 뇌 신경세포를 파괴해 뇌 조직이 <mark class="hl">스펀지처럼 구멍</mark>이 뚫리는 신경 질환. 육골분(골육분) 첨가사료로 소에 발생하며 감염 쇠고기 섭취 시 사람에게 <mark class="hl">변형크로이츠펠트-야곱병(vCJD)</mark> 유발</li>
+        <li><strong>렙토스피라증:</strong> 9~11월 추수기 농부 다발. 감염된 소·개·쥐·돼지의 분변·소변으로 오염된 물이나 흙을 통해 감염되며 고열·근육통·<mark class="hl">황달</mark>·<mark class="hl">신장 기능 저하</mark> 유발</li>
+        <li><strong>야토병 (<em>Francisella tularensis</em>):</strong> 설치류나 <mark class="hl">산토끼</mark> 사이에 유행하며, 가죽을 벗기거나 고기 손질 시 <u class="ul">경피감염</u> 및 덜 익힌 고기 섭취로 경구감염</li>
+        <li><strong>소결핵 & 투베르쿨린 반응검사:</strong> 우형 결핵균(<em>Mycobacterium bovis</em>)이 비살균 우유 등을 통해 전파. <mark class="hl">투베르쿨린 반응검사</mark>는 피부에 시약을 주사해 경결 반응 크기를 판독하는 <mark class="hl">진단(예방)검사</mark>로, 치료나 예방주사가 아님</li>
+        <li><strong>돈단독증 (<em>Erysipelothrix rhusiopathiae</em>):</strong> 돼지에 주로 발생하며 피부에 <mark class="hl">붉은빛의 마름모꼴 병변</mark>, 패혈증, 관절염을 일으키고 감염 돼지·오염 육류 취급 시 사람에게도 전파</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PART 2 -->
+  <section class="part-section" id="part2">
+    <div class="part-header">
+      <h2>2. 매개 곤충 · 기생충 · 가주성 쥐</h2>
+      <span class="part-badge">자가테스트 16~35, 61~62번 ↔ 7장 강의안</span>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-top">
+        <div class="topic-title">① 곤충의 변태 & 매개 모기 · 빈대 · 벼룩 · 이 · 독나방</div>
+        <div class="ref-tags">
+          <span class="tag-test">자가테스트 16~20, 31, 33~34, 61~62번</span>
+          <span class="tag-ppt">7장 p.26, 38~44</span>
+        </div>
+      </div>
+      <ul class="theory-list">
+        <li><strong>곤충의 발육 형태 (변태):</strong>
+          <ul class="sub-list">
+            <li><mark class="hl">완전변태</mark> (알 → 유충 → 번데기 → 성충): <u class="ul">모기, 파리, 벼룩, 나방</u> (모기 유충은 고인 물속에서 호흡관으로 숨 쉬는 <mark class="hl">장구벌레</mark>)</li>
+            <li><u class="ul">불완전변태</u> (알 → 유충[약충] → 성충, 번데기 과정 없음): <u class="ul">이, 바퀴, 빈대, 진드기</u></li>
+          </ul>
+        </li>
+        <li><strong>모기 종류별 매개 질병 & 휴지 자세:</strong>
+          <ul class="sub-list">
+            <li><strong>말라리아 매개:</strong> <mark class="hl">얼룩날개모기속 (중국얼룩날개모기 = 학질모기)</mark>. 휴지·흡혈 시 머리·가슴·배가 일직선을 이루며 <mark class="hl">표면과 45°~90° 각도로 비스듬히 서는 자세</mark></li>
+            <li><strong>일본뇌염 매개:</strong> <mark class="hl">작은빨간집모기</mark> (보통모기아과 — 표면과 수평 자세로 앉음)</li>
+            <li><strong>말레이사상충(사상충증) 매개:</strong> <mark class="hl">토고숲모기</mark></li>
+            <li><strong>흡혈 유인 요인:</strong> 1차 요인은 <u class="ul">탄산가스(CO₂)</u>, 2차 요인은 시각·체온·습기</li>
+          </ul>
+        </li>
+        <li><strong>빈대 특수 생식기관:</strong> 암컷의 복부 체벽(제4복판 홈)에 자리 잡아 정자와 체액 이동 및 일시 보관에 관여하는 기관 = <mark class="hl">베레제 기관 (베를레제 기관)</mark></li>
+        <li><strong>기타 위생곤충 매개 질병:</strong>
+          <ul class="sub-list">
+            <li><strong>몸니 (이):</strong> <mark class="hl">발진티푸스, 재귀열</mark> 매개</li>
+            <li><strong>쥐벼룩:</strong> 쥐에 기생하다 사람에게 <mark class="hl">페스트(흑사병), 발진열</mark> 전파</li>
+            <li><strong>독나방:</strong> 유충·성충 몸에 있는 <mark class="hl">독침털(독모)</mark>이 피부에 닿거나 날려 피부염과 가려움 유발</li>
+            <li><strong>깔따구 (모기붙이):</strong> 질병을 매개하지는 않으나 불쾌감과 알레르기를 유발하는 대표적 <u class="ul">불쾌곤충(Nuisance)</u></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-top">
+        <div class="topic-title">② 채소 · 육류 · 어패류 매개 기생충 및 중간숙주 총정리</div>
+        <div class="ref-tags">
+          <span class="tag-test">자가테스트 21~27, 30, 32, 35번</span>
+          <span class="tag-ppt">7장 p.4~20 (표 7-2)</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>기생충명</th>
+              <th>감염 원인식품 / 중간숙주 경로</th>
+              <th>기생 부위 및 주요 증상·특징</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>채소·토양</td>
+              <td><mark class="hl">십이지장충 (구충)</mark></td>
+              <td>채소 경구 섭취 + <strong>토양에서 경피 침입</strong></td>
+              <td>소장 점막 흡혈(1일 0.2mL) → <strong>철분 결핍성 빈혈</strong></td>
+            </tr>
+            <tr>
+              <td>채소·접촉</td>
+              <td><mark class="hl">요충</mark></td>
+              <td>오염된 손·음식·식기 경구 섭취</td>
+              <td>맹장·대장 기생, 암컷이 <strong>야간에 항문 주위 산란 → 심한 가려움</strong></td>
+            </tr>
+            <tr>
+              <td>육류</td>
+              <td><mark class="hl">무구조충 (민촌충)</mark></td>
+              <td><strong>쇠고기</strong> 날것·덜 익힘</td>
+              <td>소장 기생, 길이 10~12m, 흡반 4개만 있고 <strong>갈고리 없음</strong></td>
+            </tr>
+            <tr>
+              <td>육류</td>
+              <td><mark class="hl">유구조충 (갈고리촌충)</mark></td>
+              <td><strong>돼지고기</strong> 날것·덜 익힘</td>
+              <td>소장 기생, 길이 2~8m, 흡반 4개 + <strong>갈고리 22~33개</strong></td>
+            </tr>
+            <tr>
+              <td>육류</td>
+              <td><mark class="hl">선모충</mark></td>
+              <td><strong>멧돼지·돼지·곰</strong> 등 덜 익힌 고기</td>
+              <td>유충이 <strong>근육 섬유(횡문근)</strong> 속 침입 → 근육통·부종·발열</td>
+            </tr>
+            <tr>
+              <td>어패류</td>
+              <td><mark class="hl">간흡충 (간디스토마)</mark></td>
+              <td><strong>제1: 쇠우렁이(왜우렁이)</strong> → <strong>제2: 참붕어·잉어 등 민물고기</strong></td>
+              <td>간담도 기생, 민물고기 생식 시 감염</td>
+            </tr>
+            <tr>
+              <td>어패류</td>
+              <td><mark class="hl">폐흡충 (폐디스토마)</mark></td>
+              <td><strong>제1: 다슬기</strong> → <strong>제2: 민물게·갯가재</strong></td>
+              <td>폐 기생, 기침·객담·객혈(폐결핵 유사 증상)</td>
+            </tr>
+            <tr>
+              <td>어패류</td>
+              <td><u class="ul">요코가와흡충 (장흡충)</u></td>
+              <td><strong>제1: 다슬기</strong> → <strong>제2: 은어·붕어</strong></td>
+              <td>소장 기생, 은어 생식 시 감염되는 소형 흡충류</td>
+            </tr>
+            <tr>
+              <td>어패류</td>
+              <td><mark class="hl">광절열두조충 (긴촌충)</mark></td>
+              <td><strong>제1: 물벼룩</strong> → <strong>제2: 연어·송어·농어·숭어</strong></td>
+              <td>소장 기생, 냉수성 어류 생식 시 감염, <strong>비타민 B₁₂ 결핍</strong> 유발</td>
+            </tr>
+            <tr>
+              <td>어패류</td>
+              <td><u class="ul">유극악구충</u></td>
+              <td><strong>제1: 물벼룩</strong> → <strong>제2: 가물치·메기 (어류·양서류·파충류)</strong></td>
+              <td><strong>머리 부분에 가시</strong>가 있는 선충류 기생충</td>
+            </tr>
+            <tr>
+              <td>어패류</td>
+              <td><mark class="hl">고래회충 (아니사키스)</mark></td>
+              <td><strong>제1: 크릴새우</strong> → <strong>제2: 고등어·오징어·아나고 등 바다생선</strong></td>
+              <td>유충이 <strong>위·장벽을 뚫고</strong> 침입해 극심한 복통 유발</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-top">
+        <div class="topic-title">③ 가주성 쥐 3종 형태 및 서식 위치 비교</div>
+        <div class="ref-tags">
+          <span class="tag-test">자가테스트 28~29번</span>
+          <span class="tag-ppt">7장 p.22~25 (표 7-3)</span>
+        </div>
+      </div>
+      <ul class="theory-list">
+        <li><strong>대표적 가주성 쥐 3종:</strong> <mark class="hl">시궁쥐(집쥐), 지붕쥐(곰쥐), 생쥐</mark></li>
+        <li><strong>시궁쥐 vs 지붕쥐 핵심 차이:</strong>
+          <ul class="sub-list">
+            <li><strong>시궁쥐 (집쥐):</strong> 집쥐류 중 덩치가 가장 크고(400~500g) 뚱뚱함. <mark class="hl">꼬리가 몸통보다 짧거나 같고</mark> 귀가 작음. 주로 <mark class="hl">지하·하수구·마루밑 등 건물 하층부</mark>에 서식하며 높은 곳을 잘 오르지 못함</li>
+            <li><strong>지붕쥐 (곰쥐):</strong> 시궁쥐보다 작고 날씬하며 동작이 빠름. <mark class="hl">꼬리가 몸길이보다 길고</mark> 귀가 큼. <mark class="hl">천장·지붕·다락 등 건물 상층부</mark>에 서식하며 높은 곳을 잘 오르내림</li>
+            <li><strong>생쥐:</strong> 몸무게 약 20g으로 아주 작고 꼬리 길이가 몸길이와 비슷함. 일반가옥 및 고층건물 상층부까지 분포</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PART 3 -->
+  <section class="part-section" id="part3">
+    <div class="part-header">
+      <h2>3. 식품첨가물 · 방사선 조사 · 유전자변형식품(GMO)</h2>
+      <span class="part-badge">자가테스트 36~48, 56~60번 ↔ 8장 · 9장 강의안</span>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-top">
+        <div class="topic-title">① 식품첨가물 정의 · 독성시험 · ADI · 공전</div>
+        <div class="ref-tags">
+          <span class="tag-test">자가테스트 36~38, 41, 58번</span>
+          <span class="tag-ppt">8장 p.1~10</span>
+        </div>
+      </div>
+      <ul class="theory-list">
+        <li><strong>식품첨가물:</strong> 식품을 제조·가공·조리 또는 보존하는 과정에서 맛·색·향·조직감 개선, 감미·착색·표백·산화방지 등을 목적으로 식품에 첨가하는 물질</li>
+        <li><strong>식품첨가물공전:</strong> 식품첨가물의 품목별 성분 규격, 제조·사용기준 및 시험법 등을 정해 고시한 공식 기준서</li>
+        <li><strong>반수치사량 (<mark class="hl">LD₅₀</mark>):</strong> <u class="ul">급성독성시험</u>(1회 투여)에서 시험동물에 물질을 투여했을 때 전체 개체의 <strong>50%가 사망하는 투여량</strong>. <u class="ul">수치가 낮을수록 독성이 강함</u></li>
+        <li><strong>만성독성시험 & 최대무작용량(NOEL):</strong> 장기간 반복 섭취 시 나타나는 누적 독성과 발암성을 확인하고, 어떤 독성 영향도 나타나지 않는 최대 투여량인 <u class="ul">최대무작용량(NOEL)</u>을 구하여 <mark class="hl">ADI 설정의 근거</mark>가 되는 시험</li>
+        <li><strong>1일 섭취허용량 (<mark class="hl">ADI</mark>):</strong> 사람이 평생 매일 먹어도 건강에 해로운 영향이 나타나지 않는 <strong>체중 1kg당 하루 섭취량</strong> (NOEL ÷ 안전계수 100)</li>
+      </ul>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-top">
+        <div class="topic-title">② 용도별 대표 식품첨가물 암기 리스트</div>
+        <div class="ref-tags">
+          <span class="tag-test">자가테스트 39~40, 42~43, 56~57, 59~60번</span>
+          <span class="tag-ppt">8장 p.14~33</span>
+        </div>
+      </div>
+      <ul class="theory-list">
+        <li><strong>보존료 (pH가 낮을수록 항균 효과 큼):</strong>
+          <ul class="sub-list">
+            <li><mark class="hl">프로피온산</mark> (프로피온산 나트륨·칼슘): <strong>빵·양과자류</strong>에서 곰팡이 증식 및 점질물(<u class="ul">로프 현상</u>) 억제</li>
+            <li><mark class="hl">안식향산</mark> (안식향산 나트륨): 산성 조건에서 항균력을 나타내며 <strong>청량음료·과일음료·잼류</strong>에 쓰이는 방향족 유기산계 보존료</li>
+          </ul>
+        </li>
+        <li><strong>산화방지제 (항산화제):</strong> <mark class="hl">토코페롤 (비타민 E)</mark> — 식물성 기름·곡류·견과류·과채류 등에 들어 있는 대표적 천연 지용성 항산화제</li>
+        <li><strong>증점제(호료) & 유화제:</strong> 소스의 점도를 높이고 형체를 보존하는 <mark class="hl">증점제(호료)</mark> / 드레싱 등에서 물과 기름이 분리되지 않게 균일하게 섞어주는 <mark class="hl">유화제</mark></li>
+        <li><strong>발색제 (<mark class="hl">아질산나트륨</mark>):</strong> 자체에는 색이 없으나 육색소(미오글로빈·헤모글로빈)와 결합해 니트로소미오글로빈을 생성하여 햄·소시지의 <mark class="hl">선홍색 유지</mark> + <mark class="hl">보툴리누스균 억제</mark> (2급 아민과 반응 시 발암물질 N-nitrosamine 생성 주의)</li>
+        <li><strong>소포제 (<mark class="hl">규소수지</mark>):</strong> 식용유지 가열이나 두부·장류·가공식품 제조 과정에서 생기는 <strong>거품을 억제하거나 없애는</strong> 첨가물 (식품 1kg당 0.05g 이하)</li>
+        <li><strong>감미료:</strong> 설탕보다 강한 단맛을 내는 대표 인공감미료 3종 — <mark class="hl">아스파탐</mark>(180~200배), <mark class="hl">수크랄로스</mark>, <mark class="hl">사카린나트륨</mark>(500배)</li>
+        <li><strong>산미료 (<mark class="hl">구연산 / 시트르산</mark>):</strong> 감귤류·레몬 등 과일에 풍부하며 식품에 상큼한 신맛(산미)을 부여하고 산화방지 보조(상승제) 역할 수행</li>
+        <li><strong>피막제:</strong> 당과류·과일·가공식품 표면에 얇은 피막을 형성해 <strong>수분 증발과 공기 접촉에 의한 산패·변질을 막고</strong> 윤기와 저장성을 높이는 첨가물 (초산비닐수지, 몰포린지방산염)</li>
+      </ul>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-top">
+        <div class="topic-title">③ 식품의 방사선 조사 & 유전자변형식품(GMO) 표시기준</div>
+        <div class="ref-tags">
+          <span class="tag-test">자가테스트 44~48번</span>
+          <span class="tag-ppt">9장 p.1~14</span>
+        </div>
+      </div>
+      <ul class="theory-list">
+        <li><strong>방사선 조사 (조사처리):</strong> 감마선(⁶⁰Co)·전자선·X선 같은 방사선을 쬐어 생물학적 변화를 억제하는 기술 (10kGy 이하 권장, 마크 5cm 이상, 재조사 금지)
+          <ul class="sub-list">
+            <li><strong>3대 주된 목적:</strong> <mark class="hl">발아(맹아) 억제</mark>(감자·양파·마늘 0.05~0.15kGy), <mark class="hl">살충</mark>(해충·기생충 사멸), <mark class="hl">살균</mark>(병원균 사멸 및 보존성 향상)</li>
+          </ul>
+        </li>
+        <li><strong>유전자변형식품 (<mark class="hl">GMO</mark>):</strong> 생명공학기술(유전공학)로 유용한 유전자를 도입·변형해 재배·육성한 농·축·수산물 및 이를 원재료로 만든 식품</li>
+        <li><strong>GMO 표시제 (유전자변형식품등의 표시기준):</strong>
+          <ul class="sub-list">
+            <li>국내 식용 승인 6종(<u class="ul">대두, 옥수수, 면화, 사탕무, 카놀라, 알팔파</u>) 및 이를 원재료로 사용해 제조·가공 후에도 <strong>유전자변형 DNA 또는 단백질이 남아있는 식품</strong>에 표시 의무</li>
+            <li><strong>면제 요건:</strong> 구분 관리된 농산물로 입증 서류(구분유통증명서·정부증명서·시험검사성적서)를 갖추고 <mark class="hl">비의도적 혼입치 3% 이하</mark> 충족 시</li>
+          </ul>
+        </li>
+        <li><strong>Non-GMO 표시 (비유전자변형식품 표시):</strong> GMO 표시대상 원재료 중 GMO를 사용하지 않고 해당 원재료 함량이 50% 이상이거나 1순위로 사용한 경우 표시 가능 (<mark class="hl">비의도적 혼입치 불인정 = 0%</mark>)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PART 4 -->
+  <section class="part-section" id="part4">
+    <div class="part-header">
+      <h2>4. 작업장 시설 위생 & HACCP 체계</h2>
+      <span class="part-badge">자가테스트 49~55, 63~70번 ↔ 10장 · 11장 강의안</span>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-top">
+        <div class="topic-title">① 조리장 · 작업장 시설위생 기준 (교수님 정답 기준)</div>
+        <div class="ref-tags">
+          <span class="tag-test">자가테스트 49~55번</span>
+          <span class="tag-ppt">11장 p.2~7</span>
+        </div>
+      </div>
+      <ul class="theory-list">
+        <li><strong>교차오염 방지:</strong> 전처리·조리·배식 등 구역(<mark class="hl">청결구역, 일반구역</mark>)과 작업 동선, 도구를 분리하여 오염 전이 차단</li>
+        <li><strong>주방 바닥·벽·천장 재질:</strong> 물기와 세척에 견디고 곰팡이가 잘 생기지 않는 <mark class="hl">내수성 재질 (불침투성 재질)</mark> (바닥 경사 1.5~2.0/100, 바닥-벽 곡선 반경 5cm 이상, 내벽 1.5m 이상 방수)</li>
+        <li><strong>조명 밝기 기준:</strong> <mark class="hl">교수님 정답: 200Lux 이상</mark> (주방에서의 최소 밝기 수준 / 참고: 11장 강의안 작업지역 500lux, 감시·검사 600lux)</li>
+        <li><strong>냉장·냉동설비 온도계 설치 위치:</strong> <mark class="hl">교수님 정답: 온도확인이 눈높이에서 쉬운 곳 / 외부에서 온도확인이 쉬운 곳</mark></li>
+        <li><strong>환기설비:</strong> 조리장 내 환기 및 악취·유증기 배출을 위해 <mark class="hl">환기시설 (후드 및 배기덕트)</mark> 설치 (공기 흐름은 청정구역 → 일반구역)</li>
+        <li><strong>방충망 규격 기준:</strong> 해충·이물질 침입 방지를 위해 1인치(1 inch)당 망 눈 수를 나타내는 규격 = <mark class="hl">30mesh (30mesh 이상)</mark></li>
+        <li><strong>자연 채광 창 면적 기준:</strong> <mark class="hl">교수님 정답 & 11장 강의안: 작업장 바닥면적의 20~30%</mark></li>
+      </ul>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-top">
+        <div class="topic-title">② HACCP 정의 · 7원칙 12절차 · 핵심 용어</div>
+        <div class="ref-tags">
+          <span class="tag-test">자가테스트 63~70번</span>
+          <span class="tag-ppt">10장 p.3~27</span>
+        </div>
+      </div>
+      <ul class="theory-list">
+        <li><strong>HACCP (<mark class="hl">식품안전관리인증기준 / 위해요소중점관리기준</mark>):</strong> 원재료 입고부터 제조·가공·조리·유통 전 과정에서 발생할 수 있는 위해요소(HA)를 과학적으로 분석하고, 이를 예방·제거·허용 수준 이하로 줄이는 핵심 공정(CCP)을 집중 관리하는 사전 예방적 위생관리 체계</li>
+        <li><strong>준비단계 5절차 (1~5절차):</strong> ① HACCP 팀 구성 → ② 제품설명서 작성 → ③ 사용목적 확인 → ④ 공정흐름도 작성 → ⑤ <mark class="hl">공정흐름도 현장확인 (현장검증)</mark>: HACCP 계획을 현장에 적용하기 전 공정흐름도가 실제 작업 공정과 일치하는지 현장에서 확인하는 절차</li>
+        <li><strong>위해요소 3대 분류:</strong>
+          <ul class="sub-list">
+            <li><mark class="hl">생물학적 위해요소 (B)</mark>: 세균·바이러스·기생충 등 병원성 미생물과 독소 (리스테리아, O157:H7, 살모넬라, 보툴리눔균 등)</li>
+            <li><u class="ul">화학적 위해요소 (C)</u>: 중금속, 잔류농약, 항생물질, 기준초과 첨가물, 곰팡이독소 등</li>
+            <li><u class="ul">물리적 위해요소 (P)</u>: 유리조각, 금속성 이물, 돌, 플라스틱, 머리카락 등</li>
+          </ul>
+        </li>
+        <li><strong>HACCP 핵심 5대 용어 (원칙 2~6):</strong>
+          <ul class="sub-list">
+            <li><mark class="hl">중요관리점 (CCP)</mark>: 공정 중 위해요소를 예방·제거하거나 안전한 수준까지 감소시킬 수 있는 핵심 단계나 공정</li>
+            <li><mark class="hl">한계기준 (CL)</mark>: 중요관리점(CCP)에서 위해요소가 관리되고 있음을 보장하기 위해 설정하는 <strong>최대치 또는 최소치의 정량적 기준</strong> (예: 가열 중심온도 75℃ 1분 이상)</li>
+            <li><mark class="hl">모니터링</mark>: 한계기준(CL)이 준수되고 있는지 주기적 또는 지속적으로 관찰·측정하여 현장 관리 상태를 확인하는 절차</li>
+            <li><mark class="hl">개선조치</mark>: 모니터링 결과 <strong>한계기준(CL)을 벗어났을 때</strong> 이탈 원인을 규명하고 부적합 제품을 처리하며 공정을 정상화하기 위해 취하는 조치</li>
+            <li><mark class="hl">검증</mark>: HACCP 계획과 실제 현장 운영이 설정된 기준대로 효과적으로 작동하고 있는지 정기적으로 평가·확인하는 절차 (내부/외부검증, 최초·일상·특별·정기검증)</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PART 5 -->
+  <section class="part-section" id="part5">
+    <div class="part-header" style="background:#7f1d1d;">
+      <h2>⚠️ 시험 직전 필독! 교수님 정답 기준 주의 & 오타 바로잡기</h2>
+      <span class="part-badge">실수 방지 체크리스트</span>
+    </div>
+    <div class="topic-card">
+      <div class="prof-note" style="margin-top:0;">
+        <strong>1. 교수님 정답을 최우선으로 암기해야 하는 3문항:</strong><br>
+        • <strong>51번 주방 최소 조명:</strong> 학생 답(220Lux)이 아닌 <strong>교수님 답 [200Lux 이상]</strong>으로 암기하세요.<br>
+        • <strong>52번 냉장·냉동 온도계 위치:</strong> <strong>교수님 답 [온도확인이 눈높이에서 쉬운 곳 / 외부에서 온도확인이 쉬운 곳]</strong>으로 작성하세요.<br>
+        • <strong>55번 자연 채광 창 면적:</strong> <strong>교수님 답 및 11장 강의안 기준 [20~30%]</strong>으로 작성하세요.
+      </div>
+      <div class="prof-note">
+        <strong>2. 자가테스트 오타 → 시험지에는 정확한 용어로 적기:</strong><br>
+        • 5번 <code>도형 간염</code> → <strong>E형 간염</strong><br>
+        • 16번 <code>얼굴날개모기속</code> → <strong>얼룩날개모기속</strong> / 62번 <code>학제모기</code> → <strong>학질모기</strong><br>
+        • 19번 <code>우층</code> → <strong>유충</strong> (질문 정답은 <strong>완전변태</strong>)<br>
+        • 23번 <code>아나사키스</code> → <strong>아니사키스</strong><br>
+        • 40번 <code>토코페놀 / 토코페널</code> → <strong>토코페롤 (비타민 E)</strong><br>
+        • 43번 <code>호로</code> → <strong>호료</strong> / 53번 <code>베기덕트</code> → <strong>배기덕트</strong> / 54번 <code>30mest</code> → <strong>30mesh</strong><br>
+        • 61번 <code>리비제기관</code> → <strong>베레제 기관 (베를레제 기관)</strong><br>
+        • 63번 <code>공장흐름도</code> → <strong>공정흐름도</strong> / 64번 <code>위해요소중절관리기준</code> → <strong>위해요소중점관리기준</strong>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  function toggleBlindMode() {
+    const isBlind = document.body.classList.toggle('blind-mode');
+    const btn = document.getElementById('blindBtn');
+    btn.classList.toggle('active', isBlind);
+    btn.textContent = isBlind ? '👁️ 빈칸 암기 모드 ON (클릭 시 정답 확인)' : '🙈 빈칸 암기 모드 OFF';
+    document.querySelectorAll('.revealed').forEach(el => el.classList.remove('revealed'));
+  }
+
+  document.addEventListener('click', (e) => {
+    if (document.body.classList.contains('blind-mode')) {
+      if (e.target.matches('mark.hl, u.ul')) {
+        e.target.classList.toggle('revealed');
+      }
+    }
+  });
+
+  function filterCards() {
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    document.querySelectorAll('.topic-card').forEach(card => {
+      const txt = card.innerText.toLowerCase();
+      card.style.display = txt.includes(q) ? 'block' : 'none';
+    });
+  }
+
+  document.querySelectorAll('.nav-pill').forEach(pill => {
+    pill.addEventListener('click', function() {
+      document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
